@@ -11,6 +11,12 @@
   }[char]));
 
   function render() {
+    if (category) {
+      const current = category.value || 'all';
+      const categories = [...new Set(products.filter(item => item.active !== false).map(item => item.category).filter(Boolean))].sort();
+      category.innerHTML = '<option value="all">All fragrances</option>' + categories.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');
+      category.value = categories.includes(current) ? current : 'all';
+    }
     const term = (search?.value || '').trim().toLowerCase();
     const selectedCategory = category?.value || 'all';
     const visible = products.filter(product => {
