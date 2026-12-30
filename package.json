@@ -1,0 +1,12 @@
+{
+  "name": "avidezuri-3",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Independent AVIDEZURI 3.0 storefront foundation",
+  "scripts": {
+    "check": "node scripts/check-static.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
