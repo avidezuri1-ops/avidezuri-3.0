@@ -20,7 +20,7 @@
     <a class="wordmark" href="#top" aria-label="AVIDEZURI home">AVIDEZURI<span>®</span></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
     <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-      <a href="#collections">Collections</a><a href="#philosophy">Our philosophy</a><a href="#experience">The experience</a>
+      <a href="#catalogue">Fragrance</a><a href="#collections">Collections</a><a href="#philosophy">Our philosophy</a><a href="#experience">The experience</a>
     </nav>
     <a class="header-link" href="#collections">Discover fragrance <span>↗</span></a>
   </header>
@@ -33,7 +33,7 @@
         <p class="eyebrow light">THE ART OF PERSONAL FRAGRANCE</p>
         <h1>Make it<br><em>unmistakably</em><br>yours.</h1>
         <p class="hero-intro">Fragrance is more than a finishing touch. It is a feeling, a memory, a quiet expression of who you are.</p>
-        <a class="button button-light" href="#collections">Explore the world of AVIDEZURI <span>↗</span></a>
+        <a class="button button-light" href="#catalogue">Explore the world of AVIDEZURI <span>↗</span></a>
       </div>
       <div class="hero-index"><span>01</span><span class="index-line"></span><span>THE SIGNATURE</span></div>
       <p class="hero-side-note">SCENT IS YOURS TO DEFINE</p>
@@ -66,6 +66,26 @@
         </a>
       </div>
       <p class="image-disclaimer">Editorial imagery shown for atmosphere. Product photography and the verified catalogue will be added separately.</p>
+    </section>
+
+    <section class="catalogue section-pad" id="catalogue">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE FRAGRANCE EDIT</p><h2>Discover your <em>signature.</em></h2></div>
+        <p class="section-note">A curated collection, coming into focus.<br>Our verified product selection will appear here.</p>
+      </div>
+      <div class="catalogue-tools">
+        <label class="catalogue-search"><span class="sr-only">Search fragrances</span><input type="search" data-product-search placeholder="Search fragrances…" autocomplete="off"></label>
+        <label class="catalogue-filter"><span class="sr-only">Filter by category</span><select data-product-category><option value="all">All fragrances</option></select></label>
+        <span class="catalogue-status" data-catalogue-status>Collection in preparation</span>
+      </div>
+      <div class="product-grid" data-product-grid aria-live="polite">
+        <div class="catalogue-empty"><span class="empty-mark">✳</span><h3>A considered collection is coming.</h3><p>Our fragrance catalogue is being curated. Please check back soon.</p></div>
+      </div>
+      <dialog class="product-dialog" data-product-dialog aria-labelledby="product-dialog-title">
+        <button class="dialog-close" type="button" data-dialog-close aria-label="Close product details">×</button>
+        <p class="eyebrow">AVIDEZURI FRAGRANCE</p><h2 id="product-dialog-title" data-dialog-title>Fragrance</h2>
+        <p data-dialog-description></p><p class="dialog-notes" data-dialog-notes></p>
+      </dialog>
     </section>
 
     <section class="manifesto">
@@ -102,5 +122,6 @@
     <span class="copyright">© <span id="year"></span> AVIDEZURI. All rights reserved.</span>
   </footer>
   <script src="script.js"></script>
+  <script src="catalogue.js"></script>
 </body>
 </html>
