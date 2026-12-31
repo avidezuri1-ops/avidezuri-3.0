@@ -6,16 +6,21 @@
   "scripts": {
     "dev": "wrangler dev",
     "build": "vite build",
-    "check": "tsc --noEmit && vite build",
+    "check": "tsc --noEmit && npm test && vite build",
     "db:local": "wrangler d1 execute avidezuri-3-db --local --file=./database/schema.sql",
-    "db:remote": "wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql"
+    "db:remote": "wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql",
+    "test": "node --test"
   },
-  "dependencies": { "hono": "^4.7.2" },
+  "dependencies": {
+    "hono": "^4.7.2"
+  },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.20250308.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.2",
     "wrangler": "^4.56.0"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }
