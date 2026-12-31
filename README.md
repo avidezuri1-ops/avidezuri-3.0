@@ -7,7 +7,7 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 - Cash-on-delivery checkout and persistent D1 orders.
 - Admin authentication using independent secrets and signed secure cookies.
 - Admin overview, product CRUD, inventory, collection CRUD with product assignments, order management, customer directory, discount creation and store settings.
-- D1 schema for products, collections, customers, orders, order lines, discounts, settings and audit foundation.
+- D1 schema for products, collections, customers, orders, order lines, discounts, configurable shipping zones/rates, tax settings and audit history.
 - R2 binding reserved for independent AVIDEZURI 3.0 media.
 - Cloudflare Worker application with API routes.
 
@@ -29,7 +29,7 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 ## Scope still to complete before production
 - Product media upload UI.
 - Discount validation and application at checkout.
-- Shipping zones/rates, taxes, configurable payment and checkout rules.
+- Configurable shipping zones/rates, server-calculated delivery fees, tax settings, discount validation/application and checkout totals.
 - Customer detail/timeline, order detail/refunds/returns, CSV exports and audit history UI.
 - WhatsApp/email notification adapters and delivery tracking integrations.
 - Session revocation/rate limiting, CSRF/origin hardening, password hash utility and security review.
