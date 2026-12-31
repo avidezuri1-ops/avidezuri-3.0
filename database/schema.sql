@@ -1,0 +1,49 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS products (
+ id TEXT PRIMARY KEY, title TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, description TEXT NOT NULL DEFAULT '',
+ status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','active','archived')),
+ product_type TEXT NOT NULL DEFAULT 'Fragrance', vendor TEXT NOT NULL DEFAULT 'AVIDEZURI',
+ price_paisa INTEGER NOT NULL DEFAULT 0 CHECK(price_paisa >= 0), compare_at_paisa INTEGER,
+ sku TEXT UNIQUE, inventory_quantity INTEGER NOT NULL DEFAULT 0, track_inventory INTEGER NOT NULL DEFAULT 1,
+ image_url TEXT, tags_json TEXT NOT NULL DEFAULT '[]', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS collections (
+ id TEXT PRIMARY KEY, title TEXT NOT NULL, slug TEXT NOT NULL UNIQUE, description TEXT NOT NULL DEFAULT '',
+ image_url TEXT, status TEXT NOT NULL DEFAULT 'active', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS collection_products (
+ collection_id TEXT NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
+ product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE, position INTEGER NOT NULL DEFAULT 0,
+ PRIMARY KEY(collection_id,product_id)
+);
+CREATE TABLE IF NOT EXISTS customers (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, email TEXT, phone TEXT NOT NULL, address TEXT NOT NULL DEFAULT '',
+ city TEXT NOT NULL DEFAULT '', orders_count INTEGER NOT NULL DEFAULT 0, total_spent_paisa INTEGER NOT NULL DEFAULT 0,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, UNIQUE(phone)
+);
+CREATE TABLE IF NOT EXISTS orders (
+ id TEXT PRIMARY KEY, order_number INTEGER NOT NULL UNIQUE, customer_id TEXT REFERENCES customers(id),
+ customer_name TEXT NOT NULL, email TEXT, phone TEXT NOT NULL, address TEXT NOT NULL, city TEXT NOT NULL,
+ subtotal_paisa INTEGER NOT NULL, discount_paisa INTEGER NOT NULL DEFAULT 0, shipping_paisa INTEGER NOT NULL DEFAULT 0,
+ total_paisa INTEGER NOT NULL, discount_code TEXT, payment_method TEXT NOT NULL DEFAULT 'cod',
+ payment_status TEXT NOT NULL DEFAULT 'pending', fulfillment_status TEXT NOT NULL DEFAULT 'unfulfilled',
+ order_status TEXT NOT NULL DEFAULT 'pending', customer_note TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS order_items (
+ id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+ product_id TEXT REFERENCES products(id) ON DELETE SET NULL, title TEXT NOT NULL, sku TEXT,
+ quantity INTEGER NOT NULL, unit_price_paisa INTEGER NOT NULL, line_total_paisa INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS discounts (
+ id TEXT PRIMARY KEY, code TEXT NOT NULL UNIQUE, kind TEXT NOT NULL CHECK(kind IN ('percentage','fixed')),
+ value INTEGER NOT NULL, minimum_order_paisa INTEGER NOT NULL DEFAULT 0, usage_limit INTEGER,
+ usage_count INTEGER NOT NULL DEFAULT 0, starts_at TEXT, ends_at TEXT, active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS store_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS admin_audit (id TEXT PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL, subject TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_products_status ON products(status);
+CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(order_status);
+CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone);

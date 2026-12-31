@@ -1,12 +1,21 @@
 {
-  "name": "avidezuri-3",
-  "version": "0.1.0",
+  "name": "avidezuri-commerce-3",
+  "version": "1.0.0",
   "private": true,
-  "description": "Independent AVIDEZURI 3.0 storefront foundation",
+  "type": "module",
   "scripts": {
-    "check": "node scripts/check-static.mjs"
+    "dev": "wrangler dev",
+    "build": "vite build",
+    "check": "tsc --noEmit && vite build",
+    "db:local": "wrangler d1 execute avidezuri-3-db --local --file=./database/schema.sql",
+    "db:remote": "wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql"
   },
-  "engines": {
-    "node": ">=20"
-  }
+  "dependencies": { "hono": "^4.7.2" },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250308.0",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.2",
+    "wrangler": "^4.56.0"
+  },
+  "engines": { "node": ">=20" }
 }
