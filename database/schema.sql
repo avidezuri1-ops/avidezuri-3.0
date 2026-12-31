@@ -89,3 +89,13 @@ CREATE TABLE IF NOT EXISTS admin_login_attempts (
  id TEXT PRIMARY KEY, ip TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_created ON admin_login_attempts(ip,created_at);
+
+CREATE TABLE IF NOT EXISTS inventory_movements (
+ id TEXT PRIMARY KEY, product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+ actor TEXT NOT NULL, movement_type TEXT NOT NULL CHECK(movement_type IN ('adjustment','sale','restock','correction')),
+ quantity_delta INTEGER NOT NULL, quantity_after INTEGER NOT NULL, reason TEXT NOT NULL DEFAULT '',
+ order_id TEXT REFERENCES orders(id) ON DELETE SET NULL,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_inventory_product_created ON inventory_movements(product_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_inventory_movements_created ON inventory_movements(created_at DESC);
