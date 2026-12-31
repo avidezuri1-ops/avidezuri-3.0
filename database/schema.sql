@@ -61,3 +61,27 @@ CREATE TABLE IF NOT EXISTS shipping_rates (
 CREATE INDEX IF NOT EXISTS idx_shipping_zones_active ON shipping_zones(active,position);
 CREATE INDEX IF NOT EXISTS idx_shipping_rates_zone ON shipping_rates(zone_id,active);
 CREATE INDEX IF NOT EXISTS idx_audit_created ON admin_audit(created_at DESC);
+
+CREATE TABLE IF NOT EXISTS order_events (
+ id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+ actor TEXT NOT NULL, event TEXT NOT NULL, note TEXT NOT NULL DEFAULT '',
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS refunds (
+ id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+ amount_paisa INTEGER NOT NULL CHECK(amount_paisa > 0), reason TEXT NOT NULL,
+ status TEXT NOT NULL DEFAULT 'recorded', created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS returns (
+ id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+ reason TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'requested',
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS customer_notes (
+ id TEXT PRIMARY KEY, customer_id TEXT NOT NULL REFERENCES customers(id) ON DELETE CASCADE,
+ actor TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_order_events_order ON order_events(order_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_refunds_order ON refunds(order_id,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_returns_status ON returns(status,created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_customer_notes_customer ON customer_notes(customer_id,created_at DESC);
