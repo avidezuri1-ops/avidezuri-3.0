@@ -10,12 +10,10 @@ Before creating resources, confirm the Cloudflare account, Worker/environment na
 
 After explicit owner approval:
 1. Create a new D1 database dedicated to AVIDEZURI 3.0.
-2. Create a new R2 bucket dedicated to AVIDEZURI 3.0 media.
 3. Replace the placeholder `d1_databases[0].database_id` in `wrangler.jsonc` with the newly created 3.0 database ID.
-4. Confirm the R2 bucket name matches `r2_buckets[0].bucket_name`.
 5. Start with staging. Do not add production routes or DNS records during staging setup.
 
-No Cloudflare resources are created by this runbook.
+No Cloudflare resources are created by this runbook. Create or select a Cloudinary product environment separately; no R2 bucket is used.
 
 ## 3. Secrets
 
@@ -23,6 +21,9 @@ Configure these as Worker secrets/vars in the target environment, never in Git:
 - `ADMIN_EMAIL`: initial administrator login email.
 - `ADMIN_PASSWORD_HASH`: PBKDF2-SHA256 hash in `pbkdf2$iterations$base64Salt$base64Hash` format (256-bit derived key).
 - `SESSION_SECRET`: long, cryptographically random secret unique to this environment.
+- `CLOUDINARY_CLOUD_NAME`: Cloudinary cloud name.
+- `CLOUDINARY_API_KEY`: Cloudinary API key.
+- `CLOUDINARY_API_SECRET`: Cloudinary API secret. Keep server-side only; never expose it to browser code.
 
 Never put plaintext passwords, session secrets or API tokens in repository files, Actions logs, screenshots or chat. Do not reuse secrets from another AVIDEZURI environment.
 
@@ -47,7 +48,7 @@ Do not apply the migration to a fresh database after applying the full schema; i
 Before customer traffic:
 - Confirm the Worker starts and static assets load.
 - Confirm admin login works, invalid credentials are rejected and throttling behaves as expected.
-- Create a draft product, upload a supported image and verify it renders.
+- Create a draft product, upload a supported image through the signed Cloudinary upload flow and verify its optimized delivery URL renders. Upload a test video in Media library and verify its Cloudinary URL.
 - Create a collection and assign products.
 - Configure a shipping zone/rate and verify server-calculated delivery fees.
 - Verify checkout rejects unavailable products and incorrect totals; complete a controlled COD test order.
@@ -63,7 +64,7 @@ Use test data only in staging. Do not send test notifications to real customers.
 ## 6. Explicit production gates
 
 Production launch requires separate owner approval for:
-- Provisioning production D1/R2 resources and setting production secrets.
+- Provisioning production D1 resources and setting production/Cloudinary secrets.
 - Applying production schema/migrations.
 - Creating production routes or changing DNS/domain settings.
 - Deploying the Worker and exposing checkout to customers.

@@ -8,7 +8,7 @@ A from-scratch fragrance commerce storefront and Shopify-style administration wo
 - Cash-on-delivery checkout with server-calculated shipping, configured tax and discount validation.
 - Cloudflare Worker API with D1 persistence.
 - Independent admin authentication, signed secure sessions, login throttling and same-origin protections.
-- Product and collection management, R2 image uploads, inventory ledger and stock adjustments.
+- Product and collection management, Cloudinary image/video uploads and CDN delivery, inventory ledger and stock adjustments.
 - Order operations, customer profiles and notes, order timelines, refund records and returns workflows.
 - Shipping zones/rates, tax settings, discounts and audit history.
 - Sales analytics and advanced financial, payment, fulfillment and repeat-customer reports with CSV exports.
@@ -19,17 +19,17 @@ A from-scratch fragrance commerce storefront and Shopify-style administration wo
 
 - Cloudflare Workers + Hono
 - Cloudflare D1 for commerce data
-- Cloudflare R2 for product media
+- Cloudinary for image and video storage, optimization and CDN delivery
 - Vite frontend build
 - TypeScript and Node test runner
 
 ## Local development
 
 1. Install Node.js 20+ and run `npm install`.
-2. Configure a dedicated AVIDEZURI 3.0 D1 database and R2 bucket; never point this project at an older AVIDEZURI environment.
+2. Configure a dedicated AVIDEZURI 3.0 D1 database and a Cloudinary product environment; never point this project at an older AVIDEZURI environment.
 3. Set the new D1 database ID and R2 bucket name in `wrangler.jsonc`.
 4. For a fresh local database, run `npm run db:local`.
-5. Configure local Worker secrets/vars using Wrangler's local secret workflow; required server-side values are `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`.
+5. Configure local Worker secrets/vars using Wrangler's local secret workflow; required server-side values are `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY` and `CLOUDINARY_API_SECRET`.
 6. Run `npm run dev`; run `npm run check` before proposing changes.
 
 Password hash format: `pbkdf2$iterations$base64Salt$base64Hash` (PBKDF2-SHA256, 256-bit derived key). Generate a strong unique password hash outside source control. Never commit credentials or real secrets.
