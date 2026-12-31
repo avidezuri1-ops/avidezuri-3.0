@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS customers (
 CREATE TABLE IF NOT EXISTS orders (
  id TEXT PRIMARY KEY, order_number INTEGER NOT NULL UNIQUE, customer_id TEXT REFERENCES customers(id),
  customer_name TEXT NOT NULL, email TEXT, phone TEXT NOT NULL, address TEXT NOT NULL, city TEXT NOT NULL,
- subtotal_paisa INTEGER NOT NULL, discount_paisa INTEGER NOT NULL DEFAULT 0, shipping_paisa INTEGER NOT NULL DEFAULT 0,
+ subtotal_paisa INTEGER NOT NULL, discount_paisa INTEGER NOT NULL DEFAULT 0, shipping_paisa INTEGER NOT NULL DEFAULT 0, tax_paisa INTEGER NOT NULL DEFAULT 0,
  total_paisa INTEGER NOT NULL, discount_code TEXT, payment_method TEXT NOT NULL DEFAULT 'cod',
  payment_status TEXT NOT NULL DEFAULT 'pending', fulfillment_status TEXT NOT NULL DEFAULT 'unfulfilled',
  order_status TEXT NOT NULL DEFAULT 'pending', customer_note TEXT NOT NULL DEFAULT '',
@@ -47,3 +47,17 @@ CREATE INDEX IF NOT EXISTS idx_products_status ON products(status);
 CREATE INDEX IF NOT EXISTS idx_orders_created ON orders(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(order_status);
 CREATE INDEX IF NOT EXISTS idx_customers_phone ON customers(phone);
+
+CREATE TABLE IF NOT EXISTS shipping_zones (
+ id TEXT PRIMARY KEY, name TEXT NOT NULL, cities_json TEXT NOT NULL DEFAULT '[]',
+ active INTEGER NOT NULL DEFAULT 1, position INTEGER NOT NULL DEFAULT 0,
+ created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS shipping_rates (
+ id TEXT PRIMARY KEY, zone_id TEXT NOT NULL REFERENCES shipping_zones(id) ON DELETE CASCADE,
+ name TEXT NOT NULL, rate_paisa INTEGER NOT NULL DEFAULT 0 CHECK(rate_paisa >= 0),
+ free_over_paisa INTEGER, active INTEGER NOT NULL DEFAULT 1, position INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_shipping_zones_active ON shipping_zones(active,position);
+CREATE INDEX IF NOT EXISTS idx_shipping_rates_zone ON shipping_rates(zone_id,active);
+CREATE INDEX IF NOT EXISTS idx_audit_created ON admin_audit(created_at DESC);
