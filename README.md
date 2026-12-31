@@ -1,47 +1,53 @@
 # AVIDEZURI 3.0 — Independent Commerce Platform
 
-A from-scratch commerce application with a premium fragrance storefront and a Shopify-style administration workspace. It is not Shopify source code and does not use any previous AVIDEZURI website, build, assets, catalogue, customer data, credentials, databases or infrastructure.
+A from-scratch fragrance commerce storefront and Shopify-style administration workspace. This is an independent implementation; it does not use any previous AVIDEZURI website, build, assets, catalogue, customer data, credentials, database or infrastructure.
 
-## Included in this foundation
-- Premium responsive storefront, product listing and shopping bag.
-- Cash-on-delivery checkout and persistent D1 orders.
-- Admin authentication using independent secrets and signed secure cookies.
-- Admin overview, product CRUD, inventory movement ledger and adjustments, collection CRUD, order management, customer profiles, discounts, shipping/tax configuration, analytics and store settings.
-- Storefront search, product-type filters and price/name sorting.
-- D1 schema for products, collections, customers, orders, order lines, discounts, configurable shipping zones/rates, tax settings and audit history.
-- R2 binding reserved for independent AVIDEZURI 3.0 media.
-- Cloudflare Worker application with API routes.
+## Current platform
 
-## Local setup
-1. Install Node.js 20+ and dependencies with `npm install`.
-2. Create a new Cloudflare D1 database dedicated to AVIDEZURI 3.0.
-3. Replace the placeholder database ID in `wrangler.jsonc` with that new database ID.
-4. Create the separate R2 bucket named `avidezuri-3-media`.
-5. Apply the schema: `npm run db` (local) or `npx wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql`.
-6. Set independent Worker secrets: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`. Password hash format: `pbkdf2$iterations$base64Salt$base64Hash` (PBKDF2-SHA256, 256-bit derived key). Never commit real secrets.
-7. Run `npm run dev`, then `npm run check`.
+- Responsive storefront with product catalogue, search, product-type filtering, sorting and shopping bag.
+- Cash-on-delivery checkout with server-calculated shipping, configured tax and discount validation.
+- Cloudflare Worker API with D1 persistence.
+- Independent admin authentication, signed secure sessions, login throttling and same-origin protections.
+- Product and collection management, R2 image uploads, inventory ledger and stock adjustments.
+- Order operations, customer profiles and notes, order timelines, refund records and returns workflows.
+- Shipping zones/rates, tax settings, discounts and audit history.
+- Sales analytics and advanced financial, payment, fulfillment and repeat-customer reports with CSV exports.
+- Customer order tracking at `/track`, courier details and shipment/delivery timestamps.
+- Provider-neutral notification outbox. Notifications are recorded but are **not sent**; no email, SMS or WhatsApp provider is connected.
 
-## Security and deployment gates
-- No default admin password is shipped.
-- No production database, bucket, account, domain or credentials are configured.
-- Do not deploy or change DNS until the owner explicitly approves and the separate resources are provisioned.
-- Do not connect this project to any earlier AVIDEZURI environment.
+## Technology
 
-## Scope still to complete before production
-- Product media upload UI.
-- Discount validation and application at checkout.
-- Configurable shipping zones/rates, server-calculated delivery fees, tax settings, discount validation/application and checkout totals.
-- Customer detail/timeline with private admin notes, order detail timelines, recorded refunds, return request/status workflows, CSV exports and audit history.
-- WhatsApp/email notification adapters and delivery tracking integrations.
-- Session revocation/rate limiting, CSRF/origin hardening, password hash utility and security review.
-- Accessibility, automated API tests, browser QA and production configuration.
-- Historical stock reconciliation for inventory movements made before the ledger was introduced; existing stock balances are retained.
+- Cloudflare Workers + Hono
+- Cloudflare D1 for commerce data
+- Cloudflare R2 for product media
+- Vite frontend build
+- TypeScript and Node test runner
 
+## Local development
 
-## Fulfillment, customer tracking and notifications
+1. Install Node.js 20+ and run `npm install`.
+2. Configure a dedicated AVIDEZURI 3.0 D1 database and R2 bucket; never point this project at an older AVIDEZURI environment.
+3. Set the new D1 database ID and R2 bucket name in `wrangler.jsonc`.
+4. For a fresh local database, run `npm run db:local`.
+5. Configure local Worker secrets/vars using Wrangler's local secret workflow; required server-side values are `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`.
+6. Run `npm run dev`; run `npm run check` before proposing changes.
 
-- The customer order-tracking page is available at `/track`. Customers must enter both their order number and the phone number used at checkout.
-- Admins can assign a courier, tracking number and HTTPS/HTTP tracking URL from **Fulfillment**. Shipment and delivery timestamps are recorded when the order status changes to shipped or delivered.
-- Order confirmations and status changes create records in the provider-neutral notification outbox. This build does **not** send email, SMS or WhatsApp messages; connect and configure a provider in a later, explicitly approved integration before enabling delivery.
-- New databases receive the complete schema from `database/schema.sql`. Existing AVIDEZURI 3.0 databases created before this feature must apply `migrations/0002_fulfillment_notifications.sql` once before deploying this Worker version.
-- Advanced reports are available in Admin → Reports, with 7/30/90/365-day filters and detailed CSV export. Unit tests run as part of `npm run check`.
+Password hash format: `pbkdf2$iterations$base64Salt$base64Hash` (PBKDF2-SHA256, 256-bit derived key). Generate a strong unique password hash outside source control. Never commit credentials or real secrets.
+
+## Validation
+
+`npm run check` runs TypeScript validation, automated Node tests, and a Vite production build. GitHub Actions runs the same check for pull requests and pushes to main.
+
+## Launch and deployment
+
+See [LAUNCH_READINESS.md](./LAUNCH_READINESS.md) for the resource setup sequence, secret requirements, database handling, staging smoke tests and explicit production approval gates.
+
+**No production resources, domain, credentials or deployment are configured in this repository yet.** Do not deploy or change DNS until the owner explicitly approves and the independent 3.0 resources are provisioned.
+
+## Database notes
+
+- Fresh installation: apply `database/schema.sql`.
+- A database created from the earlier AVIDEZURI 3.0 schema before fulfillment/notifications: apply `migrations/0002_fulfillment_notifications.sql` exactly once.
+- The inventory movement ledger begins with the inventory feature; historical stock movements were not backfilled. Existing stock balances are retained.
+- Notification outbox entries remain queued until a provider adapter is implemented and deliberately configured.
+- Refunds and returns are operational records; no payment processor or reverse-logistics carrier is connected.
