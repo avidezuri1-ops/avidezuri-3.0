@@ -10,14 +10,21 @@ Before creating resources, confirm the Cloudflare account, Worker/environment na
 
 After explicit owner approval:
 1. Create a new D1 database dedicated to AVIDEZURI 3.0.
-2. Create a new R2 bucket dedicated to AVIDEZURI 3.0 media.
+2. Do **not** create or configure an R2 bucket. AVIDEZURI 3.0 does not use R2.
 3. Replace the placeholder `d1_databases[0].database_id` in `wrangler.jsonc` with the newly created 3.0 database ID.
-4. Confirm the R2 bucket name matches `r2_buckets[0].bucket_name`.
-5. Start with staging. Do not add production routes or DNS records during staging setup.
+4. Start with staging. Do not add production routes or DNS records during staging setup.
+
+## 3. Repository-managed product media
+
+- Store image files in `public/media/products/` in the AVIDEZURI 3.0 repository.
+- Commit image files through a reviewed Git change; the Vite build copies `public/` into `dist/`, and the Worker serves those files through its static-assets binding.
+- In the admin product editor, set the image field to a site-relative path such as `/media/products/example.webp`.
+- There is no runtime image upload endpoint, object-storage bucket, or R2 binding. To add or replace an image, add or replace the repository file and deploy the reviewed code change.
+
 
 No Cloudflare resources are created by this runbook.
 
-## 3. Secrets
+## 4. Secrets
 
 Configure these as Worker secrets/vars in the target environment, never in Git:
 - `ADMIN_EMAIL`: initial administrator login email.
@@ -26,7 +33,7 @@ Configure these as Worker secrets/vars in the target environment, never in Git:
 
 Never put plaintext passwords, session secrets or API tokens in repository files, Actions logs, screenshots or chat. Do not reuse secrets from another AVIDEZURI environment.
 
-## 4. Database setup
+## 5. Database setup
 
 For a genuinely fresh D1 database, apply the complete schema:
 
@@ -42,12 +49,12 @@ npx wrangler d1 execute avidezuri-3-db --remote --file=./migrations/0002_fulfill
 
 Do not apply the migration to a fresh database after applying the full schema; it adds columns already present. Confirm the database's actual schema before choosing either path. Take and verify a backup before any schema change.
 
-## 5. Staging smoke tests
+## 6. Staging smoke tests
 
 Before customer traffic:
 - Confirm the Worker starts and static assets load.
 - Confirm admin login works, invalid credentials are rejected and throttling behaves as expected.
-- Create a draft product, upload a supported image and verify it renders.
+- Add a test image under `public/media/products/`, reference it from a draft product using `/media/products/<filename>`, and verify it renders.
 - Create a collection and assign products.
 - Configure a shipping zone/rate and verify server-calculated delivery fees.
 - Verify checkout rejects unavailable products and incorrect totals; complete a controlled COD test order.
@@ -60,10 +67,10 @@ Before customer traffic:
 
 Use test data only in staging. Do not send test notifications to real customers.
 
-## 6. Explicit production gates
+## 7. Explicit production gates
 
 Production launch requires separate owner approval for:
-- Provisioning production D1/R2 resources and setting production secrets.
+- Provisioning the production D1 database and setting production secrets.
 - Applying production schema/migrations.
 - Creating production routes or changing DNS/domain settings.
 - Deploying the Worker and exposing checkout to customers.
@@ -71,9 +78,9 @@ Production launch requires separate owner approval for:
 
 This repository currently has no production resource IDs, live credentials, domain routes or configured external providers. COD is the implemented payment method; recorded refunds do not move money. Notification records are queued and not delivered. Shipping rates, tax settings and discount policies must be configured in the new admin before live checkout.
 
-## 7. Rollback and data safety
+## 8. Rollback and data safety
 
 - Keep a verified D1 backup before schema changes and production rollout.
 - Retain the last known-good Worker deployment version for rollback.
-- Never roll back by deleting or recreating a production database or media bucket.
+- Never roll back by deleting or recreating a production database.
 - A code rollback does not reverse schema changes or customer orders; assess compatibility and data integrity first.
