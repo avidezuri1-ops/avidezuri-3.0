@@ -1,6 +1,6 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-type Env = { Bindings: { DB: D1Database; MEDIA: R2Bucket; ASSETS: Fetcher; ADMIN_EMAIL: string; ADMIN_PASSWORD_HASH: string; SESSION_SECRET: string; STORE_NAME?: string } };
+type Env = { Variables: { admin: string }; Bindings: { DB: D1Database; MEDIA: R2Bucket; ASSETS: Fetcher; ADMIN_EMAIL: string; ADMIN_PASSWORD_HASH: string; SESSION_SECRET: string; STORE_NAME?: string } };
 const app = new Hono<Env>();
 app.use("/api/*", cors({ origin: "*", allowMethods: ["GET","POST","PUT","PATCH","DELETE","OPTIONS"], allowHeaders: ["Content-Type"] }));
 const json = (c:any,data:any,status=200)=>c.json(data,status);
