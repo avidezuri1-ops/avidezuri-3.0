@@ -1,9 +1,9 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "avidezuri-3-commerce",
+  "name": "avidezuri-3-0",
   "main": "src/worker.ts",
   "compatibility_date": "2026-12-31",
   "assets": { "directory": "./dist", "binding": "ASSETS", "not_found_handling": "single-page-application" },
-  "d1_databases": [{ "binding": "DB", "database_name": "avidezuri-3-db", "database_id": "REPLACE_WITH_NEW_3_0_DATABASE_ID" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "avidezuri-3-db", "database_id": "f98f0177-9a3a-484c-8246-052da84b50a9" }],
   "vars": { "STORE_NAME": "AVIDEZURI" }
 }
