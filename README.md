@@ -6,7 +6,7 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 - Premium responsive storefront, product listing and shopping bag.
 - Cash-on-delivery checkout and persistent D1 orders.
 - Admin authentication using independent secrets and signed secure cookies.
-- Admin overview, product CRUD, inventory, order management, customer directory, discount creation and store settings.
+- Admin overview, product CRUD, inventory, collection CRUD with product assignments, order management, customer directory, discount creation and store settings.
 - D1 schema for products, collections, customers, orders, order lines, discounts, settings and audit foundation.
 - R2 binding reserved for independent AVIDEZURI 3.0 media.
 - Cloudflare Worker application with API routes.
@@ -27,7 +27,7 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 - Do not connect this project to any earlier AVIDEZURI environment.
 
 ## Scope still to complete before production
-- Full collection editing and product media upload UI.
+- Product media upload UI.
 - Discount validation and application at checkout.
 - Shipping zones/rates, taxes, configurable payment and checkout rules.
 - Customer detail/timeline, order detail/refunds/returns, CSV exports and audit history UI.
