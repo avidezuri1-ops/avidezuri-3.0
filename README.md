@@ -30,7 +30,7 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 - Product media upload UI.
 - Discount validation and application at checkout.
 - Configurable shipping zones/rates, server-calculated delivery fees, tax settings, discount validation/application and checkout totals.
-- Customer detail/timeline, order detail/refunds/returns, CSV exports and audit history UI.
+- Customer detail/timeline with private admin notes, order detail timelines, recorded refunds, return request/status workflows, CSV exports and audit history.
 - WhatsApp/email notification adapters and delivery tracking integrations.
 - Session revocation/rate limiting, CSRF/origin hardening, password hash utility and security review.
 - Accessibility, automated API tests, browser QA and production configuration.
