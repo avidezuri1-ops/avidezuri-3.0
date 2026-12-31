@@ -85,3 +85,7 @@ CREATE INDEX IF NOT EXISTS idx_order_events_order ON order_events(order_id,creat
 CREATE INDEX IF NOT EXISTS idx_refunds_order ON refunds(order_id,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_returns_status ON returns(status,created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_customer_notes_customer ON customer_notes(customer_id,created_at DESC);
+CREATE TABLE IF NOT EXISTS admin_login_attempts (
+ id TEXT PRIMARY KEY, ip TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_login_attempts_ip_created ON admin_login_attempts(ip,created_at);
