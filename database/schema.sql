@@ -102,6 +102,8 @@ CREATE INDEX IF NOT EXISTS idx_inventory_product_created ON inventory_movements(
 CREATE INDEX IF NOT EXISTS idx_inventory_movements_created ON inventory_movements(created_at DESC);
 
 
+CREATE INDEX IF NOT EXISTS idx_orders_tracking ON orders(order_number,phone);
+
 -- Provider-neutral notification outbox; delivery is disabled until a provider is configured.
 CREATE TABLE IF NOT EXISTS notification_outbox (
  id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
