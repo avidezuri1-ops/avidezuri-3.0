@@ -4,15 +4,15 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "wrangler dev",
     "build": "vite build",
     "check": "tsc --noEmit && vite build",
-    "db": "wrangler d1 execute avidezuri-3-db --local --file=./database/schema.sql"
+    "db:local": "wrangler d1 execute avidezuri-3-db --local --file=./database/schema.sql",
+    "db:remote": "wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql"
   },
   "dependencies": { "hono": "^4.7.2" },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20261230.0",
-    "@hono/vite-build": "^1.2.0",
+    "@cloudflare/workers-types": "^4.20250308.0",
     "typescript": "^5.8.2",
     "vite": "^6.2.2",
     "wrangler": "^4.56.0"
