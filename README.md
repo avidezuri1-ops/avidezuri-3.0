@@ -36,3 +36,12 @@ A from-scratch commerce application with a premium fragrance storefront and a Sh
 - Session revocation/rate limiting, CSRF/origin hardening, password hash utility and security review.
 - Accessibility, automated API tests, browser QA and production configuration.
 - Historical stock reconciliation for inventory movements made before the ledger was introduced; existing stock balances are retained.
+
+
+## Fulfillment, customer tracking and notifications
+
+- The customer order-tracking page is available at `/track`. Customers must enter both their order number and the phone number used at checkout.
+- Admins can assign a courier, tracking number and HTTPS/HTTP tracking URL from **Fulfillment**. Shipment and delivery timestamps are recorded when the order status changes to shipped or delivered.
+- Order confirmations and status changes create records in the provider-neutral notification outbox. This build does **not** send email, SMS or WhatsApp messages; connect and configure a provider in a later, explicitly approved integration before enabling delivery.
+- New databases receive the complete schema from `database/schema.sql`. Existing AVIDEZURI 3.0 databases created before this feature must apply `migrations/0002_fulfillment_notifications.sql` once before deploying this Worker version.
+- Advanced reports are available in Admin → Reports, with 7/30/90/365-day filters and detailed CSV export. Unit tests run as part of `npm run check`.
