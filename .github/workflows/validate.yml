@@ -1,4 +1,4 @@
-name: Validate AVIDEZURI 3.0
+name: Validate AVIDEZURI 3.0 commerce platform
 on:
   push:
     branches:
@@ -8,14 +8,13 @@ on:
     branches:
       - main
 jobs:
-  static-checks:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate storefront foundation
-        run: npm run check
+          cache: npm
+      - run: npm install
+      - run: npm run check
