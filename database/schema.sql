@@ -29,6 +29,7 @@ CREATE TABLE IF NOT EXISTS orders (
  total_paisa INTEGER NOT NULL, discount_code TEXT, payment_method TEXT NOT NULL DEFAULT 'cod',
  payment_status TEXT NOT NULL DEFAULT 'pending', fulfillment_status TEXT NOT NULL DEFAULT 'unfulfilled',
  order_status TEXT NOT NULL DEFAULT 'pending', customer_note TEXT NOT NULL DEFAULT '',
+ tracking_company TEXT, tracking_number TEXT, tracking_url TEXT, shipped_at TEXT, delivered_at TEXT,
  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE IF NOT EXISTS order_items (
@@ -101,13 +102,7 @@ CREATE INDEX IF NOT EXISTS idx_inventory_product_created ON inventory_movements(
 CREATE INDEX IF NOT EXISTS idx_inventory_movements_created ON inventory_movements(created_at DESC);
 
 
--- Fulfillment tracking and provider-neutral notification outbox.
-ALTER TABLE orders ADD COLUMN tracking_company TEXT;
-ALTER TABLE orders ADD COLUMN tracking_number TEXT;
-ALTER TABLE orders ADD COLUMN tracking_url TEXT;
-ALTER TABLE orders ADD COLUMN shipped_at TEXT;
-ALTER TABLE orders ADD COLUMN delivered_at TEXT;
-CREATE INDEX IF NOT EXISTS idx_orders_tracking ON orders(order_number,phone);
+-- Provider-neutral notification outbox; delivery is disabled until a provider is configured.
 CREATE TABLE IF NOT EXISTS notification_outbox (
  id TEXT PRIMARY KEY, order_id TEXT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
  channel TEXT NOT NULL CHECK(channel IN ('email','sms','whatsapp')),
