@@ -1,28 +1,36 @@
-# AVIDEZURI 3.0
+# AVIDEZURI 3.0 — Independent Commerce Platform
 
-An independent storefront foundation for AVIDEZURI. This repository is separate from AVIDEZURI 2.0 and must keep its own application, catalogue, orders, database, admin and deployment configuration.
+A from-scratch commerce application with a premium fragrance storefront and a Shopify-style administration workspace. It is not Shopify source code and does not use any previous AVIDEZURI website, build, assets, catalogue, customer data, credentials, databases or infrastructure.
 
-## Current foundation
+## Included in this foundation
+- Premium responsive storefront, product listing and shopping bag.
+- Cash-on-delivery checkout and persistent D1 orders.
+- Admin authentication using independent secrets and signed secure cookies.
+- Admin overview, product CRUD, inventory, order management, customer directory, discount creation and store settings.
+- D1 schema for products, collections, customers, orders, order lines, discounts, settings and audit foundation.
+- R2 binding reserved for independent AVIDEZURI 3.0 media.
+- Cloudflare Worker application with API routes.
 
-- Reworked premium, responsive AVIDEZURI brand landing page.
-- Editorial fragrance mood sections and scroll-reveal motion.
-- Accessible mobile navigation and reduced-motion support.
-- No fictional product catalogue, prices, customer reviews, checkout claims or payment integrations.
-- Editorial images are temporary atmosphere imagery, not AVIDEZURI product photography.
+## Local setup
+1. Install Node.js 20+ and dependencies with `npm install`.
+2. Create a new Cloudflare D1 database dedicated to AVIDEZURI 3.0.
+3. Replace the placeholder database ID in `wrangler.jsonc` with that new database ID.
+4. Create the separate R2 bucket named `avidezuri-3-media`.
+5. Apply the schema: `npm run db` (local) or `npx wrangler d1 execute avidezuri-3-db --remote --file=./database/schema.sql`.
+6. Set independent Worker secrets: `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET`. Password hash format: `pbkdf2$iterations$base64Salt$base64Hash` (PBKDF2-SHA256, 256-bit derived key). Never commit real secrets.
+7. Run `npm run dev`, then `npm run check`.
 
-## Current limitations
+## Security and deployment gates
+- No default admin password is shipped.
+- No production database, bucket, account, domain or credentials are configured.
+- Do not deploy or change DNS until the owner explicitly approves and the separate resources are provisioned.
+- Do not connect this project to any earlier AVIDEZURI environment.
 
-This is a frontend foundation only. It does not yet include product management, persistent cart, checkout, order storage, customer notifications, authentication, admin dashboard or production deployment.
-
-## Next build stages
-
-1. Confirm the 3.0 product catalogue, product photography and pricing.
-2. Build the independent storefront catalogue and product detail experience.
-3. Add a separate backend and database, with migrations and isolated credentials.
-4. Build the protected admin dashboard and COD order workflow.
-5. Add WhatsApp notification handoff and operational testing.
-6. Configure a separate preview deployment; production and DNS remain gated by explicit approval.
-
-## Isolation rule
-
-Never connect this project to AVIDEZURI 2.0 databases, order tables, secrets, Worker bindings or production domains. Do not change the AVIDEZURI 2.0 repository or deployment as part of 3.0 work.
+## Scope still to complete before production
+- Full collection editing and product media upload UI.
+- Discount validation and application at checkout.
+- Shipping zones/rates, taxes, configurable payment and checkout rules.
+- Customer detail/timeline, order detail/refunds/returns, CSV exports and audit history UI.
+- WhatsApp/email notification adapters and delivery tracking integrations.
+- Session revocation/rate limiting, CSRF/origin hardening, password hash utility and security review.
+- Accessibility, automated API tests, browser QA and production configuration.
